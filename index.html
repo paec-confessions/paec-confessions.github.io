@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PAEC Confession</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: left-aligned editorial hero over a drifting particle field, a masonry "wall" of confessions as the centrepiece, hairline-ruled rules and FAQ below. */
+:root{
+  color-scheme:dark;
+  --bg:#0d1119;
+  --surface:#141a28;
+  --surface-2:#1b2336;
+  --line:rgba(233,236,243,.1);
+  --line-strong:rgba(233,236,243,.24);
+  --fg:#e9ecf3;
+  --muted:#9aa4b8;
+  --accent:#8fa8ff;
+  --accent-rgb:143,168,255;
+  --accent-ink:#0d1119;
+  --glow:rgba(143,168,255,.15);
+  --glass:rgba(13,17,25,.78);
+  --scrim:rgba(5,8,14,.72);
+  --danger:#ff9a9a;
+  --shadow:0 28px 70px rgba(0,0,0,.5);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f6fa;--surface:#ffffff;--surface-2:#eef0f7;
+    --line:rgba(19,24,38,.11);--line-strong:rgba(19,24,38,.26);
+    --fg:#131826;--muted:#566079;
+    --accent:#3d5bd9;--accent-rgb:61,91,217;--accent-ink:#ffffff;
+    --glow:rgba(61,91,217,.12);--glass:rgba(245,246,250,.82);--scrim:rgba(19,24,38,.5);
+    --danger:#c0392b;--shadow:0 24px 60px rgba(19,24,38,.18);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f5f6fa;--surface:#ffffff;--surface-2:#eef0f7;
+  --line:rgba(19,24,38,.11);--line-strong:rgba(19,24,38,.26);
+  --fg:#131826;--muted:#566079;
+  --accent:#3d5bd9;--accent-rgb:61,91,217;--accent-ink:#ffffff;
+  --glow:rgba(61,91,217,.12);--glass:rgba(245,246,250,.82);--scrim:rgba(19,24,38,.5);
+  --danger:#c0392b;--shadow:0 24px 60px rgba(19,24,38,.18);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+section[id],footer[id]{scroll-margin-top:84px}
+
+.wrap{
+  max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+
+/* ---------- top band + progress ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:55;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:50;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mark{
+  width:36px;height:36px;border-radius:50%;flex:none;
+  border:1px solid var(--line-strong);display:grid;place-items:center;
+  font-family:var(--display);font-size:22px;line-height:1;color:var(--accent);
+  position:relative;
+}
+.mark::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.35);animation:ring 3.6s ease-out infinite}
+.brand-name{font-family:var(--display);font-size:24px;letter-spacing:.2px;white-space:nowrap}
+.brand-name i{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a.link{font-size:14px;color:var(--muted);text-decoration:none;position:relative;padding-block:4px;transition:color .2s}
+.nav a.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s ease}
+.nav a.link:hover{color:var(--fg)}
+.nav a.link:hover::after{transform:scaleX(1)}
+
+/* ---------- buttons ---------- */
+.btn{
+  position:relative;overflow:hidden;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid transparent;border-radius:999px;
+  padding:13px 26px;font-weight:500;font-size:15px;text-decoration:none;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s,border-color .2s;
+}
+.btn svg{width:16px;height:16px;transition:transform .25s ease}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 30px rgba(var(--accent-rgb),.28)}
+.btn-primary::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(var(--accent-rgb),.38)}
+.btn-primary:hover::after{transform:translateX(120%);transition:transform .7s ease}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn-sm{padding:8px 18px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,72%) var(--my,18%),var(--glow),transparent 62%);
+}
+.hero-inner{position:relative;z-index:1;max-width:880px;padding-block:clamp(64px,10vw,124px) clamp(56px,8vw,96px)}
+.hero-inner>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(var(--accent-rgb),.6);animation:pulse 2.2s ease-out infinite}
+h1.title{
+  margin-top:26px;font-family:var(--display);font-weight:400;
+  font-size:clamp(46px,9vw,104px);line-height:1;letter-spacing:-.015em;
+}
+h1.title em{color:var(--accent);font-style:italic}
+.lead{margin-top:26px;max-width:560px;color:var(--muted);font-size:18px;line-height:1.65}
+.rotor{margin-top:18px;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);color:var(--fg)}
+.rot{display:inline-block;color:var(--accent);font-style:italic;transition:opacity .3s ease,transform .3s ease}
+.rot.swap{opacity:0;transform:translateY(8px)}
+.cta-row{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.fine{margin-top:18px;font-size:13px;color:var(--muted)}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface)}
+.track{display:flex;width:max-content;animation:slide 48s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{
+  padding:16px 34px;font-family:var(--display);font-style:italic;font-size:20px;color:var(--muted);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:34px;
+}
+.track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(64px,9vw,112px)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h2.h{margin-top:14px;font-family:var(--display);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.01em}
+.sec-sub{margin-top:16px;max-width:560px;color:var(--muted)}
+
+.reveal.in{animation:rise .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+
+/* steps */
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.step{position:relative;padding-top:22px;border-top:1px solid var(--line)}
+.step::before{
+  content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--accent);
+  transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s;
+}
+.step.in::before{width:100%}
+.step-n{font-family:var(--display);font-size:54px;line-height:1;color:var(--accent);font-style:italic}
+.step h3{margin-top:14px;font-size:19px;font-weight:600}
+.step p{margin-top:8px;color:var(--muted);font-size:15px}
+
+/* ---------- wall ---------- */
+.wall{background:var(--surface);border-block:1px solid var(--line)}
+.wall-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.composer{
+  margin-top:40px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;
+  transition:border-color .25s,box-shadow .25s;
+}
+.composer:focus-within{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.1)}
+.composer label.cap{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+textarea#confession{
+  width:100%;min-height:118px;resize:vertical;border:0;outline:0;background:transparent;
+  font-family:var(--display);font-size:24px;line-height:1.35;color:var(--fg);
+}
+textarea#confession::placeholder{color:var(--muted);opacity:.8}
+.comp-foot{margin-top:14px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.cats legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cat input{position:absolute;opacity:0;pointer-events:none}
+.cat span{
+  display:inline-block;cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  font-size:13px;color:var(--muted);transition:all .2s;
+}
+.cat span:hover{border-color:var(--line-strong);color:var(--fg)}
+.cat input:checked + span{background:rgba(var(--accent-rgb),.14);border-color:var(--accent);color:var(--accent)}
+.cat input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+.post-side{display:flex;align-items:center;gap:16px}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.count.warn{color:var(--danger)}
+.err{min-height:20px;margin-top:10px;font-size:13px;color:var(--danger)}
+.note{margin-top:4px;font-size:12px;color:var(--muted)}
+
+.toolbar{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-size:14px;color:var(--muted);transition:all .2s;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.shown{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.grid{margin-top:24px;column-count:3;column-gap:18px}
+.card{
+  display:block;break-inside:avoid;margin-bottom:18px;
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k,0) * 55ms);
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.card.fresh{border-color:var(--accent);animation:pop .8s cubic-bezier(.2,.8,.2,1) both}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.when{font-size:12px;color:var(--muted)}
+.card-text{margin-top:14px;font-family:var(--display);font-size:22px;line-height:1.32;overflow-wrap:anywhere}
+.card-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rx{
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:transparent;
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);
+  transition:all .2s;font-variant-numeric:tabular-nums;
+}
+.rx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .25s,fill .2s}
+.rx:hover{border-color:var(--accent);color:var(--fg)}
+.rx[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),.1)}
+.rx[aria-pressed="true"] svg{fill:var(--accent);animation:beat .5s ease}
+.src{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.empty{margin-top:30px;padding:40px 20px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted)}
+
+/* ---------- ground rules ---------- */
+.rules{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.rules-intro{position:sticky;top:110px}
+.rule{padding-block:26px;border-top:1px solid var(--line)}
+.rule:last-child{border-bottom:1px solid var(--line)}
+.rule h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.15}
+.rule p{margin-top:8px;color:var(--muted);max-width:520px}
+
+/* ---------- faq ---------- */
+.faq{margin-top:40px;max-width:780px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding-block:22px;font-size:18px;font-weight:500;transition:color .2s;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary .plus{flex:none;width:22px;height:22px;position:relative}
+summary .plus::before,summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .3s ease}
+summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary .plus::after{transform:translate(-50%,-50%) rotate(0deg)}
+details .ans{padding-bottom:24px;color:var(--muted);max-width:660px;animation:rise .5s ease both}
+
+/* ---------- closing band + footer ---------- */
+.close{text-align:left}
+.close h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.015em;max-width:860px}
+.close h2 em{color:var(--accent)}
+.close .cta-row{margin-top:32px}
+footer.site-footer{border-top:1px solid var(--line);padding-block:30px calc(30px)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.foot b{font-weight:500;color:var(--fg)}
+
+/* ---------- modal + toast ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:100;background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s;
+}
+.overlay.show{opacity:1;visibility:visible;transition-delay:0s}
+.modal{
+  position:relative;width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:22px;padding:34px 30px 28px;box-shadow:var(--shadow);
+  transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.overlay.show .modal{transform:none}
+.modal .mark{margin:0 0 18px;width:46px;height:46px;font-size:28px}
+.modal h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05}
+.modal .lead2{margin-top:10px;color:var(--muted);font-size:15px}
+.modal form{margin-top:22px}
+.modal label.fl{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+input#email{
+  width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line-strong);
+  background:var(--bg);color:var(--fg);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+input#email:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.15)}
+.modal .btn{width:100%;margin-top:16px}
+.modal .fineprint{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.55}
+.x{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;cursor:pointer;
+  background:transparent;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:all .2s;
+}
+.x:hover{color:var(--fg);border-color:var(--line-strong)}
+.x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.8;fill:none}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:200;
+  max-width:calc(100vw - 32px);background:var(--surface-2);border:1px solid var(--line-strong);
+  padding:13px 22px;border-radius:999px;font-size:14px;box-shadow:var(--shadow);
+  transform:translateX(-50%) translateY(24px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- keyframes ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:translateY(-14px) scale(.96)}60%{transform:translateY(2px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.55)}80%,100%{box-shadow:0 0 0 10px rgba(var(--accent-rgb),0)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes beat{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .grid{column-count:2}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .rules-intro{position:static}
+}
+@media (max-width:760px){
+  .nav a.link{display:none}
+  .steps{grid-template-columns:minmax(0,1fr);gap:34px}
+}
+@media (max-width:640px){
+  .grid{column-count:1}
+  .brand-name{font-size:21px}
+  .composer{padding:18px}
+  textarea#confession{font-size:21px}
+  .post-side{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .track{flex-wrap:wrap;width:auto}
+  .track span[aria-hidden="true"]{display:none}
+}
+</style>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="PAEC Confession, back to top">
+      <span class="mark" aria-hidden="true">P</span>
+      <span class="brand-name">PAEC <i>Confession</i></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="link" href="#wall">The wall</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#rules">Ground rules</a>
+      <a class="link" href="#faq">FAQ</a>
+      <button class="btn btn-ghost btn-sm" id="enterBtn" type="button">Enter</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="eyebrow" style="--i:0"><span class="pulse"></span>Student-run &middot; PAEC community</div>
+        <h1 class="title" style="--i:1">Say what you've always <em>wanted to say.</em></h1>
+        <p class="lead" style="--i:2">PAEC Confession is where students leave anonymous confessions, rants and thank-yous. No names on the wall. No judgement in the replies.</p>
+        <p class="rotor" style="--i:3">Something on your mind? Write about <span class="rot" id="rot">a secret</span>.</p>
+        <div class="cta-row" style="--i:4">
+          <a class="btn btn-primary" href="#write" id="heroWrite">Write a confession
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#wall">Read the wall</a>
+        </div>
+        <p class="fine" style="--i:5">Free. No password. You enter your email once.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Prompts to get you started">
+    <div class="track" id="track">
+      <span>What did you almost say today?</span>
+      <span>Who deserves a thank-you?</span>
+      <span>What are you tired of pretending?</span>
+      <span>What is the 2 a.m. thought you can't shake?</span>
+      <span>What did you learn the hard way this semester?</span>
+      <span>What would you say if nobody knew it was you?</span>
+    </div>
+  </div>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">How it works</div>
+        <h2 class="h">Three steps. About a minute.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal" style="--d:0ms">
+          <div class="step-n">1</div>
+          <h3>Enter your email</h3>
+          <p>One field, no password. We use it to recognise you when you come back.</p>
+        </div>
+        <div class="step reveal" style="--d:120ms">
+          <div class="step-n">2</div>
+          <h3>Write it down</h3>
+          <p>Pick a category and say it plainly. Leave out names, numbers and handles.</p>
+        </div>
+        <div class="step reveal" style="--d:240ms">
+          <div class="step-n">3</div>
+          <h3>Let it go</h3>
+          <p>Your confession appears on the wall with no name attached. Others can tap Relate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wall" id="wall">
+    <div class="wrap">
+      <div class="wall-head reveal">
+        <div>
+          <div class="kicker">The wall</div>
+          <h2 class="h">Anonymous, and a little bit brave.</h2>
+        </div>
+      </div>
+
+      <form class="composer reveal" id="composer" novalidate>
+        <label class="cap" for="confession" id="write">Write a confession</label>
+        <textarea id="confession" maxlength="500" placeholder="Start with the thing you almost said today..."></textarea>
+        <div class="comp-foot">
+          <fieldset class="cats">
+            <legend>Category</legend>
+            <label class="cat"><input type="radio" name="cat" value="Confession" checked><span>Confession</span></label>
+            <label class="cat"><input type="radio" name="cat" value="Rant"><span>Rant</span></label>
+            <label class="cat"><input type="radio" name="cat" value="Wholesome"><span>Wholesome</span></label>
+            <label class="cat"><input type="radio" name="cat" value="Study"><span>Study</span></label>
+          </fieldset>
+          <div class="post-side">
+            <span class="count" id="count">0 / 500</span>
+            <button class="btn btn-primary btn-sm" type="submit" id="postBtn">Post anonymously</button>
+          </div>
+        </div>
+        <div class="err" id="composerErr" role="alert"></div>
+      </form>
+
+      <div class="toolbar reveal">
+        <div class="chips" id="chips" role="group" aria-label="Filter by category">
+          <button class="chip" type="button" data-cat="All" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-cat="Confession" aria-pressed="false">Confession</button>
+          <button class="chip" type="button" data-cat="Rant" aria-pressed="false">Rant</button>
+          <button class="chip" type="button" data-cat="Wholesome" aria-pressed="false">Wholesome</button>
+          <button class="chip" type="button" data-cat="Study" aria-pressed="false">Study</button>
+        </div>
+        <div class="shown" id="shown" aria-live="polite"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>Nothing here yet. Be the first to write one in this category.</div>
+    </div>
+  </section>
+
+  <section class="section" id="rules">
+    <div class="wrap rules">
+      <div class="rules-intro reveal">
+        <div class="kicker">Ground rules</div>
+        <h2 class="h">Honest, never cruel.</h2>
+        <p class="sec-sub">A confession wall only works when people trust it. These are the terms of that trust.</p>
+      </div>
+      <div>
+        <div class="rule reveal" style="--d:0ms">
+          <h3>Nothing identifying goes up</h3>
+          <p>Names, phone numbers, handles and links are blocked in the composer and removed by moderators if they slip through.</p>
+        </div>
+        <div class="rule reveal" style="--d:100ms">
+          <h3>Your email stays private</h3>
+          <p>We log your email and IP address privately to recognise returning visitors and to stop abuse. They are never shown next to a confession.</p>
+        </div>
+        <div class="rule reveal" style="--d:200ms">
+          <h3>Rant at situations, not people</h3>
+          <p>Frustration with a deadline, a canteen queue or a group project is welcome. Targeting a person is not.</p>
+        </div>
+        <div class="rule reveal" style="--d:300ms">
+          <h3>Some things are bigger than a post</h3>
+          <p>If what you are carrying feels heavy, talk to a friend, a teacher or a counsellor you trust. The wall is a place to be heard, not a replacement for support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">FAQ</div>
+        <h2 class="h">Questions, answered plainly.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Is it really anonymous?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="ans">Confessions on the wall never show your name, email or IP address. Behind the scenes we log the email and IP of visitors so we can recognise returning people and block repeat abuse. That log is not public.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="ans">No. There is no password and no profile. You enter your email once, and you can read and relate to confessions without it.</p>
+        </details>
+        <details>
+          <summary>What gets removed?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="ans">Anything that names or points to a real person, threats, harassment, and personal contact details. Confessions about your own life are fine.</p>
+        </details>
+        <details>
+          <summary>Who runs this?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="ans">Students from the PAEC community, for students.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section close" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2 class="reveal">Go on. <em>Say it.</em></h2>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="#write" id="closeWrite">Write a confession
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>&copy; <span id="year"></span> <b>PAEC Confession</b></div>
+    <div>Made by students, for students.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" type="button" id="closeModal" aria-label="Close">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <div class="mark" aria-hidden="true">P</div>
+    <h2 id="mTitle">Welcome to PAEC Confession</h2>
+    <p class="lead2">Enter your email to continue. No password needed.</p>
+    <form id="emailForm" novalidate>
+      <label class="fl" for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Continue</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   PAEC Confession, front-end only.
+   Storage: localStorage (this browser only).
+   To go live, replace the body of saveEntry() and the post
+   handling in doPost() with fetch() calls to your backend.
+   ========================================================= */
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var store={
+  get:function(k,f){try{var v=localStorage.getItem(k);return v===null?f:v}catch(e){return f}},
+  set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+function getJSON(k,f){try{var v=JSON.parse(store.get(k,'')||'null');return v==null?f:v}catch(e){return f}}
+
+/* ---------- state ---------- */
+var email=store.get('paec_email','');
+var posts=getJSON('paec_posts',[]);
+var reacted=getJSON('paec_rx',[]);
+var filter='All';
+var freshId=null;
+var pending=null;
+var lastFocus=null;
+
+/* Example confessions, written as samples to show the wall. */
+var SAMPLES=[
+  {id:'s1',cat:'Confession',age:'2h ago',n:41,text:'I tell everyone I read the whole syllabus. I read the first page and the exam schedule.'},
+  {id:'s3',cat:'Rant',age:'6h ago',n:88,text:'Group projects are a lie. Four names on the cover page and one person who actually opened the file.'},
+  {id:'s4',cat:'Wholesome',age:'Yesterday',n:112,text:'Someone left a note on my laptop during finals week that said "you have got this." I kept it. Thank you, stranger.'},
+  {id:'s5',cat:'Study',age:'Yesterday',n:37,text:'I study at 5 a.m. Not because I am disciplined, but because it is the only quiet hour I get.'},
+  {id:'s6',cat:'Confession',age:'Yesterday',n:54,text:'I pretend to understand the circuits lab. My partner explains it and I nod. I owe them a lot of chai.'},
+  {id:'s7',cat:'Rant',age:'2 days ago',n:71,text:'Whoever keeps taking the last samosa and leaving the empty plate on the counter: we see you.'},
+  {id:'s8',cat:'Wholesome',age:'2 days ago',n:96,text:'The guard at the gate remembers my name and asks how my exams went. It is the best part of my morning.'},
+  {id:'s10',cat:'Study',age:'3 days ago',n:29,text:'I learn faster when I explain things out loud to my roommate. She has no idea what I am saying, but she nods well.'}
+];
+
+/* ---------- helpers ---------- */
+function timeAgo(ts){
+  var m=Math.round((Date.now()-ts)/60000);
+  if(m<1)return 'Just now';
+  if(m<60)return m+' min ago';
+  var h=Math.round(m/60);
+  if(h<24)return h+'h ago';
+  return Math.round(h/24)+' days ago';
+}
+var toastTimer;
+function toast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+$('#year').textContent=new Date().getFullYear();
+
+/* ---------- wall ---------- */
+var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 8 3.6 4.8 6.9 4.8c1.9 0 3.5 1 5.1 3 1.6-2 3.2-3 5.1-3 3.3 0 5.2 3.2 4.1 6.3-1.7 4.8-9.2 9.4-9.2 9.4z" stroke-linejoin="round"/></svg>';
+
+function allItems(){
+  var mine=posts.map(function(p){return {id:p.id,cat:p.cat,age:timeAgo(p.ts),n:0,text:p.text,mine:true}});
+  return mine.reverse().concat(SAMPLES);
+}
+function buildCard(p,k){
+  var on=reacted.indexOf(p.id)>-1;
+  var el=document.createElement('article');
+  el.className='card'+(p.id===freshId?' fresh':'');
+  el.style.setProperty('--k',Math.min(k,12));
+  el.setAttribute('data-id',p.id);
+
+  var top=document.createElement('div');top.className='card-top';
+  var tag=document.createElement('span');tag.className='tag';tag.textContent=p.cat;
+  var when=document.createElement('span');when.className='when';when.textContent=p.age;
+  top.appendChild(tag);top.appendChild(when);
+
+  var txt=document.createElement('p');txt.className='card-text';txt.textContent=p.text;
+
+  var foot=document.createElement('div');foot.className='card-foot';
+  var b=document.createElement('button');b.type='button';b.className='rx';
+  b.setAttribute('aria-pressed',on?'true':'false');
+  b.innerHTML=HEART+'<span>Relate</span> <span class="n">'+(p.n+(on?1:0))+'</span>';
+  var src=document.createElement('span');src.className='src';src.textContent=p.mine?'You':'Sample';
+  foot.appendChild(b);foot.appendChild(src);
+
+  el.appendChild(top);el.appendChild(txt);el.appendChild(foot);
+  return el;
+}
+function render(){
+  var grid=$('#grid');
+  var items=allItems().filter(function(p){return filter==='All'||p.cat===filter});
+  grid.textContent='';
+  var frag=document.createDocumentFragment();
+  items.forEach(function(p,i){frag.appendChild(buildCard(p,i))});
+  grid.appendChild(frag);
+  $('#empty').hidden=items.length>0;
+  $('#shown').textContent=items.length+(items.length===1?' confession':' confessions');
+  freshId=null;
+}
+render();
+
+$('#grid').addEventListener('click',function(e){
+  var b=e.target.closest('.rx');if(!b)return;
+  var card=b.closest('.card');var id=card.getAttribute('data-id');
+  var i=reacted.indexOf(id);
+  if(i>-1){reacted.splice(i,1)}else{reacted.push(id)}
+  store.set('paec_rx',JSON.stringify(reacted));
+  var base=0;
+  var all=allItems();
+  for(var k=0;k<all.length;k++){if(all[k].id===id){base=all[k].n;break}}
+  var on=i===-1;
+  b.setAttribute('aria-pressed',on?'true':'false');
+  $('.n',b).textContent=base+(on?1:0);
+});
+
+$('#chips').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(!c)return;
+  filter=c.getAttribute('data-cat');
+  $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+  render();
+});
+
+/* ---------- composer ---------- */
+var ta=$('#confession'),countEl=$('#count'),cErr=$('#composerErr');
+ta.addEventListener('input',function(){
+  var n=ta.value.length;
+  countEl.textContent=n+' / 500';
+  countEl.classList.toggle('warn',n>450);
+});
+var PII=/(\+?\d[\d\s().-]{7,}\d)|(@[a-z0-9_.]{2,})|(https?:\/\/|www\.)|([^\s@]+@[^\s@]+\.[a-z]{2,})/i;
+
+function doPost(){
+  cErr.textContent='';
+  var text=ta.value.trim();
+  if(text.length<20){cErr.textContent='Write a little more. Confessions need at least 20 characters.';ta.focus();return}
+  if(PII.test(text)){cErr.textContent='Please leave out names, phone numbers, handles and links. Keep it about you.';ta.focus();return}
+  var cat=($('input[name="cat"]:checked')||{}).value||'Confession';
+  var p={id:'u'+Date.now(),cat:cat,text:text,ts:Date.now()};
+  posts.push(p);
+  store.set('paec_posts',JSON.stringify(posts.slice(-100)));
+  freshId=p.id;
+  if(filter!=='All'&&filter!==cat){filter='All';$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-cat')==='All'?'true':'false')})}
+  ta.value='';countEl.textContent='0 / 500';countEl.classList.remove('warn');
+  render();
+  toast('Posted to the wall. No name attached.');
+}
+$('#composer').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!email){pending=doPost;openModal();return}
+  doPost();
+});
+['heroWrite','closeWrite'].forEach(function(id){
+  $('#'+id).addEventListener('click',function(){setTimeout(function(){ta.focus({preventScroll:true})},500)});
+});
+
+/* ---------- email gate ---------- */
+var overlay=$('#overlay'),emailEl=$('#email'),errEl=$('#err'),submitBtn=$('#submitBtn'),enterBtn=$('#enterBtn');
+
+function setEnterLabel(){
+  enterBtn.textContent=email?email.split('@')[0].slice(0,14):'Enter';
+}
+setEnterLabel();
+
+function openModal(){
+  lastFocus=document.activeElement;
+  overlay.classList.add('show');overlay.setAttribute('aria-hidden','false');
+  if(email)emailEl.value=email;
+  setTimeout(function(){emailEl.focus()},280);
+}
+function closeModal(){
+  overlay.classList.remove('show');overlay.setAttribute('aria-hidden','true');
+  pending=null;
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+enterBtn.addEventListener('click',openModal);
+$('#closeModal').addEventListener('click',closeModal);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('show'))closeModal()});
+
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())}
+
+function getIP(){
+  return new Promise(function(resolve){
+    var done=false;
+    var timer=setTimeout(function(){if(!done){done=true;resolve('unknown')}},2500);
+    try{
+      fetch('https://api.ipify.org?format=json',{cache:'no-store'})
+        .then(function(r){return r.json()})
+        .then(function(j){if(!done){done=true;clearTimeout(timer);resolve(j.ip||'unknown')}})
+        .catch(function(){if(!done){done=true;clearTimeout(timer);resolve('unknown')}});
+    }catch(e){if(!done){done=true;clearTimeout(timer);resolve('unknown')}}
+  });
+}
+
+/* Visitor log. Replace with a POST to your backend when you have one:
+   fetch('/api/log',{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({ip:ip,email:email,ts:new Date().toISOString()})}); */
+async function logVisit() {
+    try {
+      const ipResponse = await fetch("https://api.ipify.org?format=json");
+      const ipData = await ipResponse.json();
+      await saveEntry(ipData.ip, "");
+    } catch (error) {
+      console.error("Visit logging failed:", error);
+    }
+  }
+
+  // Log the visit independently of the email form.
+  logVisit();
+
+  async function saveEntry(ip, mail = "") {
+    const visitData = {
+      ip: ip || "",
+      email: mail || "",
+      timestamp: new Date().toISOString(),
+      userAgent: navigator.userAgent || "",
+      language: navigator.language || "",
+      languages: Array.isArray(navigator.languages) ? navigator.languages.join(", ") : "",
+      platform: navigator.platform || "",
+      screenWidth: window.screen?.width || "",
+      screenHeight: window.screen?.height || "",
+      colorDepth: window.screen?.colorDepth || "",
+      pixelRatio: window.devicePixelRatio || "",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+      timezoneOffsetMinutes: new Date().getTimezoneOffset(),
+      referrer: document.referrer || "",
+      pageUrl: window.location.href || "",
+      cookiesEnabled: navigator.cookieEnabled ? "yes" : "no",
+      online: navigator.onLine ? "yes" : "no",
+      touchPoints: navigator.maxTouchPoints || 0,
+      hardwareConcurrency: navigator.hardwareConcurrency || "",
+      deviceMemory: navigator.deviceMemory || "",
+    };
+
+    const response = await fetch("https://formspree.io/f/xvkaebjw", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(visitData)
+    });
+
+    if (!response.ok) {
+      throw new Error("Formspree request failed");
+    }
+
+    return visitData;
+  }
+
+$('#emailForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  errEl.textContent='';
+  var v=emailEl.value.trim();
+  if(!validEmail(v)){errEl.textContent='Enter a valid email address, like you@example.com.';emailEl.focus();return}
+  submitBtn.disabled=true;submitBtn.textContent='Saving...';
+  getIP().then(function(ip){
+    saveEntry(ip,v);
+    email=v;store.set('paec_email',v);
+    submitBtn.disabled=false;submitBtn.textContent='Continue';
+    setEnterLabel();
+    var run=pending;pending=null;
+    closeModal();
+    toast('Welcome, '+v.split('@')[0]+'.');
+    if(run)setTimeout(run,350);
+  });
+});
+
+/* ---------- rotating words ---------- */
+var rotEl=$('#rot'),words=['a secret','a rant','an apology','a thank-you','something you learned'],wi=0;
+if(!reduce){
+  setInterval(function(){
+    rotEl.classList.add('swap');
+    setTimeout(function(){wi=(wi+1)%words.length;rotEl.textContent=words[wi];rotEl.classList.remove('swap')},320);
+  },2800);
+}
+
+/* ---------- marquee: duplicate for a seamless loop ---------- */
+(function(){
+  var tr=$('#track');
+  $$('span',tr).forEach(function(s){var c=s.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c)});
+})();
+
+/* ---------- scroll: progress + reveal ---------- */
+var prog=$('#progress');
+function onScroll(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+  prog.style.transform='scaleX('+p+')';
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('.reveal').forEach(function(el){io.observe(el)});
+}
+
+/* ---------- hero particle field ---------- */
+(function(){
+  var hero=$('#hero'),cv=$('#field'),ctx=cv.getContext('2d');
+  if(!ctx)return;
+  var W=0,H=0,pts=[],mx=-999,my=-999,running=true;
+
+  function size(){
+    var r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(80,Math.max(24,W*H/15000)));
+    pts=[];
+    for(var i=0;i<n;i++){
+      pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,
+        vx:(Math.random()-.5)*.16,vy:-(Math.random()*.22+.05),p:Math.random()*6.28});
+    }
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var c=getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim()||'143,168,255';
+    var i,j,p,q,dx,dy,d;
+    for(i=0;i<pts.length;i++){
+      p=pts[i];
+      if(!reduce){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+        if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+      }
+      var a=.28+.34*Math.sin(t/900+p.p);
+      ctx.fillStyle='rgba('+c+','+a.toFixed(3)+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+      for(j=i+1;j<pts.length;j++){
+        q=pts[j];dx=p.x-q.x;dy=p.y-q.y;d=dx*dx+dy*dy;
+        if(d<12000){
+          ctx.strokeStyle='rgba('+c+','+((1-d/12000)*.14).toFixed(3)+')';
+          ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+        }
+      }
+      dx=p.x-mx;dy=p.y-my;d=dx*dx+dy*dy;
+      if(d<22000){
+        ctx.strokeStyle='rgba('+c+','+((1-d/22000)*.45).toFixed(3)+')';
+        ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();
+      }
+    }
+  }
+  function loop(t){
+    if(running&&!document.hidden)draw(t);
+    if(!reduce)requestAnimationFrame(loop);
+  }
+  size();
+  if(reduce){draw(0)}else{requestAnimationFrame(loop)}
+  window.addEventListener('resize',function(){size();if(reduce)draw(0)});
+
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();
+    mx=e.clientX-r.left;my=e.clientY-r.top;
+    hero.style.setProperty('--mx',mx+'px');hero.style.setProperty('--my',my+'px');
+  });
+  hero.addEventListener('pointerleave',function(){mx=-999;my=-999});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){running=en[0].isIntersecting},{threshold:0}).observe(hero);
+  }
+})();
+
+})();
+</script>
+
+</body>
+</html>
